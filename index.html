@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yusuf ❤️ Nazlı</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, #ff9eb5, #ffc0cb);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+
+    /* 🌫️ Fade-in */
+    animation: fadeIn 2s ease-in;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* 📅 Üst kutu */
+.date-box {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+#timeTogether {
+    font-size: 14px;
+    color: #333;
+}
+
+/* ❤️ Köşeler */
+.corner {
+    position: absolute;
+    font-size: 25px;
+}
+.top-left { top: 10px; left: 10px; }
+.top-right { top: 10px; right: 10px; }
+.bottom-left { bottom: 10px; left: 10px; }
+.bottom-right { bottom: 10px; right: 10px; }
+
+.container {
+    margin-top: 130px;
+    padding: 20px;
+}
+
+h1 {
+    color: white;
+}
+
+
+.photo {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    margin: 20px 0;
+
+    border-radius: 50%;
+    border: 4px solid white;
+
+    box-shadow: 0 0 20px rgba(255,255,255,0.6);
+    transition: 0.3s;
+}
+  .photo-container {
+    position: relative;
+    display: inline-block;
+}
+
+.photo {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid white;
+    box-shadow: 0 0 20px rgba(255,255,255,0.6);
+    transition: 0.3s;
+    z-index: 1;
+}
+
+/* Hover efekti */
+.photo:hover {
+    transform: scale(1.05);
+}
+
+/* 🌟 Dönen ışık halkası */
+.glow-ring {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 4px solid rgba(255,255,255,0.4);
+    box-shadow: 0 0 20px rgba(255,255,255,0.5);
+    animation: rotate 8s linear infinite;
+    z-index: 0;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* hover efekti */
+.photo:hover {
+    transform: scale(1.05);
+}
+/* alternatif basit kalp efekti */
+.photo:hover {
+    transform: scale(1.05);
+    transition: 0.3s;
+}
+
+#counter {
+    color: white;
+}
+
+#loveText {
+    font-size: 28px;
+    color: white;
+    margin-top: 20px;
+}
+
+button {
+    padding: 15px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    background: red;
+    color: white;
+}
+
+/* 💕 Kalpler */
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-800px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="corner top-left">❤️</div>
+<div class="corner top-right">❤️</div>
+<div class="corner bottom-left">❤️</div>
+<div class="corner bottom-right">❤️</div>
+
+<div class="date-box">
+    Tanışma Tarihi: 19.09.2024 💖
+    <div id="timeTogether"></div>
+</div>
+
+<div class="container">
+    <h1>Yusuf ❤️ Nazlı</h1>
+
+    <img src="foto/
+IMG-20260304-WA0003 (1).jpg" class="photo">
+ 
+
+    <div id="counter"></div>
+
+    <button onclick="startLove()">Tıkla ❤️</button>
+    <div id="loveText"></div>
+</div>
+
+<audio id="music" src="yineseniseverim.mp3"></audio>
+
+<script>
+let startDate = new Date("2024-09-19");
+
+function updateCounter() {
+    let now = new Date();
+    let diff = now - startDate;
+
+    let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    document.getElementById("counter").innerText =
+        days + " gündür birlikteyiz ❤️";
+
+    let years = now.getFullYear() - startDate.getFullYear();
+    let months = now.getMonth() - startDate.getMonth();
+    let day = now.getDate() - startDate.getDate();
+
+    if (day < 0) { months--; day += 30; }
+    if (months < 0) { years--; months += 12; }
+
+    document.getElementById("timeTogether").innerText =
+        years + " yıl " + months + " ay " + day + " gün ❤️";
+}
+
+setInterval(updateCounter, 1000);
+updateCounter();
+
+function startLove() {
+
+    // 📳 titreşim (mobil)
+    if (navigator.vibrate) {
+        navigator.vibrate([200, 100, 200]);
+    }
+
+    // 🎵 müzik
+    document.getElementById("music").play();
+
+    // ✍️ yazı animasyonu
+    let text = "Seni Seviyorum ❤️";
+    let i = 0;
+    let loveDiv = document.getElementById("loveText");
+    loveDiv.innerHTML = "";
+
+    function typeWriter() {
+        if (i < text.length) {
+            loveDiv.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typeWriter, 100);
+        }
+    }
+    typeWriter();
+
+    setInterval(createHeart, 200);
+}
+
+function createHeart() {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = "100%";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}
+</script>
+
+</body>
+</html>
